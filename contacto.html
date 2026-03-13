@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Restaurante</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link 
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" 
+      rel="stylesheet">
+      <style>
+        .social-icon img {
+            width: 40px;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .social-icon img:hover {
+            transform: scale(1.2);
+            opacity: 0.8;
+    }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success">
+        <div class="container">
+        <a class="navbar-brand" href="index.html">Restaurante</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="menu.html">Menú</a></li>
+            <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+            <li class="nav-item"><a class="nav-link active" href="reservar.html">Reservas</a></li>
+          </ul>
+        </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+    <h2 class="text-center mb-4">Contáctanos</h2>
+
+    <form>
+        <div class="mb-3">
+        <label class="form-label">Nombre</label>
+        <input type="text" class="form-control">
+        </div>
+
+        <div class="mb-3">
+        <label class="form-label">Correo</label>
+        <input type="email" class="form-control">
+        </div>
+
+        <div class="mb-3">
+        <label class="form-label">Mensaje</label>
+        <textarea class="form-control" rows="4"></textarea>
+        </div>
+
+        <!-- <button class="btn btn-success" onclick="contactar()">Enviar</button> -->
+        <button type="button" class="btn btn-success" onclick="contactar()">Enviar</button>
+    </form>
+    </div>
+
+
+     <footer class="bg-success text-white text-center py-4 mt-5">
+    <div class="container">
+       
+        <p class="mt-3 mb-0">
+        © 2026 Restaurante
+        </p>
+
+    </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script 
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <script>
+        function contactar() {
+            let datos = document.querySelectorAll('.form-control');
+
+            for (let i = 0; i < datos.length; i++) {
+                if (datos[i].value.trim() === "") {
+                    Swal.fire({
+                        icon: "error",
+                        title: "Oops...",
+                        text: "Por favor complete todos los campos!"
+                    });
+                    return;
+                }
+            }
+
+            // Si llegó aquí, todos están completos
+            Swal.fire({
+                title: "Hecho",
+                text: "Su mensaje ha sido enviado satisfactoriamente. Pronto nos pondremos en contacto!",
+                icon: "success",
+                draggable: true
+            });
+        }
+    </script>
+</body>
+</html>
